@@ -29,6 +29,7 @@ export const pedantic: DummyRuleMap = {
   "unicorn/prefer-query-selector": "error",
   "unicorn/prefer-string-replace-all": "error",
   "unicorn/prefer-top-level-await": "error",
+  "unicorn/prefer-type-error": "error",
 
   // off
   "eslint/no-inline-comments": "off",

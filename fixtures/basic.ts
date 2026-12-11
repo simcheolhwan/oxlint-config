@@ -55,3 +55,10 @@ export function sortValues(values: number[]): number[] {
 
 // unicorn/no-hex-escape (pedantic): 16진수 대신 유니코드 이스케이프 사용.
 export const escape = "\x1B"
+
+// unicorn/prefer-type-error (pedantic): 타입 검사 후에는 Error 대신 TypeError 사용.
+export function assertString(value: unknown): void {
+  if (typeof value !== "string") {
+    throw new Error("value must be a string")
+  }
+}

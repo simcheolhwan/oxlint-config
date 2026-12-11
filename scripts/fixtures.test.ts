@@ -32,6 +32,7 @@ const expectedDiagnostics: Diagnostic[] = [
   { code: "unicorn(no-array-for-each)", severity: "error" },
   { code: "unicorn(no-array-sort)", severity: "error" },
   { code: "unicorn(no-hex-escape)", severity: "error" },
+  { code: "unicorn(prefer-type-error)", severity: "error" },
   { code: "vitest(require-hook)", severity: "error" },
   { code: "vitest(require-to-throw-message)", severity: "error" },
 ]

@@ -670,3 +670,25 @@ const cleaned = input.replaceAll("-", "_")
 ```ts
 await run()
 ```
+
+## [unicorn/prefer-type-error](https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-type-error)
+
+`typeof`, `Array.isArray` 같은 타입 검사 조건문 안에서 일반 `Error`를 던지면 오류 종류가 실패 원인을 전달하지 못한다. 값의 타입이 기대와 다를 때는 `TypeError`를 던진다.
+
+**베스트 프랙티스.** `TypeError`는 타입 불일치를 나타내는 표준 내장 오류라서 호출부가 `instanceof TypeError`로 다른 실패와 구분할 수 있고, 오류 이름만으로 원인이 드러난다.
+
+**❌ incorrect**
+
+```ts
+if (typeof input !== "string") {
+  throw new Error("input must be a string")
+}
+```
+
+**✅ correct**
+
+```ts
+if (typeof input !== "string") {
+  throw new TypeError("input must be a string")
+}
+```
